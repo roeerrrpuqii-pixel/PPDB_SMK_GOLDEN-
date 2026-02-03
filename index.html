@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB Online 2026/2027 - SMK Golden Rancabungur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --light-blue: #004a94;
+            --gold-accent: #FFD700;
+            --dark-gold: #B8860B;
+            --white: #ffffff;
+            --soft-bg: #eef2f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Background dengan Space Image */
+            background-color: #000; /* Warna fallback jika gambar gagal */
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), /* Overlay gelap untuk kontras */
+                url('space_background.jpg'); /* Ganti dengan path gambar Anda */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efek Parallax */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background 0.5s ease;
+        }
+
+        /* --- STYLING HALAMAN LOGIN --- */
+        #login-container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .login-logo {
+            width: 110px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+        }
+
+        .login-title {
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .login-subtitle {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 35px;
+        }
+
+        /* --- STYLING FORMULIR UTAMA --- */
+        .main-wrapper {
+            max-width: 950px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            display: none;
+            animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header & Hero */
+        .hero-banner {
+            background: linear-gradient(rgba(0,51,102,0.9), rgba(0,51,102,0.9)), url('smkgolden.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 6px solid var(--gold-accent);
+        }
+
+        .logo-container {
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero-banner h1 {
+            font-size: 2rem;
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .promo-strip {
+            background: #fff3cd;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #ffeeba;
+        }
+
+        .badge {
+            background: var(--primary-blue);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Input & Form Elements */
+        .content-body { padding: 45px; }
+
+        .form-section-title {
+            background: #f0f4f8;
+            color: var(--primary-blue);
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin: 35px 0 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            border-left: 6px solid var(--dark-gold);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .input-group { margin-bottom: 22px; text-align: left; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary-blue);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e8ef;
+            border-radius: 12px;
+            background: #f9fbff;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1);
+        }
+
+        /* Syarat Box */
+        .syarat-box {
+            background: #fff9e6;
+            border: 1px dashed var(--dark-gold);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+        }
+
+        .syarat-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+            color: #555;
+        }
+
+        /* Buttons */
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #004a94 100%);
+            color: white;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 51, 102, 0.2);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--gold-accent), var(--dark-gold));
+            color: var(--primary-blue);
+            padding: 20px 70px;
+            border: none;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(184, 134, 11, 0.4);
+        }
+
+        .footer-info {
+            background: #f1f3f5;
+            padding: 40px;
+            font-size: 0.85rem;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .content-body { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-container">
+        <img src="emas.jpeg" alt="" class="login-logo">
+        <h2 class="login-title">PPDB Online</h2>
+        <p class="login-subtitle">Portal Resmi Pendaftaran Murid Baru <br> SMK Golden Rancabungur 2026/2027</p>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Email atau NISN</label>
+                <input type="text" placeholder="Masukkan akun Anda" required>
+            </div>
+            <div class="input-group">
+                <label>Kata Sandi</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-login">MASUK SEKARANG</button>
+        </form>
+        <p style="margin-top: 25px; font-size: 0.85rem; color: #777;">
+            Belum punya akun? <a href="#" style="color: var(--primary-blue); font-weight: 700; text-decoration: none;">Daftar di Sini</a>
+        </p>
+    </div>
+
+    <div class="main-wrapper" id="main-form">
+        <header class="hero-banner">
+            <div class="logo-container">
+                <img src="emas.jpeg" alt="logo smk golden" style="max-width: 70px;">
+            </div>
+            <h1>SMK GOLDEN</h1>
+            <p style="font-weight: 300; letter-spacing: 2px; color: #eee;">TERAKREDITASI A</p>
+            <p style="font-weight: 600; margin-top: 10px; color: var(--gold-accent);">"Bangun Skill, Raih Masa Depan"</p>
+        </header>
+
+        <div class="promo-strip">
+            <span class="badge">📅 Jan - Juli 2026</span>
+            <span class="badge">⚙️ Teaching Factory</span>
+            <span class="badge">💻 Program Koding</span>
+            <span class="badge">📋 Sertifikasi BNSP</span>
+        </div>
+
+        <div class="content-body">
+            <form id="ppdbForm">
+                <div class="form-section-title">👤 IDENTITAS CALON SISWA</div>
+                <div class="input-group">
+                    <label>Nama Lengkap (Sesuai Ijazah)</label>
+                    <input type="text" placeholder="Nama lengkap calon siswa" required>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>NISN (10 Digit)</label>
+                        <input type="number" placeholder="Contoh: 0098765432" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Asal SMP/MTs</label>
+                        <input type="text" placeholder="Nama sekolah asal" required>
+                    </div>
+                </div>
+
+                <div class="form-section-title">📚 PILIHAN PROGRAM KEAHLIAN</div>
+                <div class="input-group">
+                    <label>Pilih Jurusan Utama</label>
+                    <select required>
+                        <option value="">-- Pilih Jurusan --</option>
+                        <option value="HTL">Hotel (HTL)</option>
+                        <option value="PM">Pemasaran (PM)</option>
+                        <option value="MPLB">Manajemen Perkantoran & Layanan Bisnis (MPLB)</option>
+                        <option value="TJKT">Teknik Jaringan Komputer & Telekomunikasi (TJKT)</option>
+                    </select>
+                </div>
+
+                <div class="syarat-box">
+                    <strong style="color: var(--dark-gold);">⚠️ Info Penting:</strong>
+                    <p>Pastikan Anda telah menyiapkan dokumen fisik sesuai brosur:</p>
+                    <ul class="grid-2" style="grid-template-columns: 1fr 1fr; margin-top: 10px;">
+                        <li>• FC Ijazah/SKL dilegalisir (3 lbr)</li>
+                        <li>• Pas Foto 3x4 & 3x6 (4 lbr)</li>
+                        <li>• FC NISN, Akta & KK</li>
+                        <li>• FC KTP Orang Tua</li>
+                    </ul>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <button type="submit" class="btn-submit">KIRIM PENDAFTARAN</button>
+                    <p style="margin-top: 20px; font-size: 0.8rem; color: #888;">
+                        Dengan mengklik tombol, Anda menyetujui data di atas digunakan untuk keperluan seleksi PPDB.
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <footer class="footer-info">
+            <p><strong>Informasi Pendaftaran:</strong><br>
+            Jl. Letkol Atang Sanjaya RT 01/02, Desa Pasir Gaok, Kec. Rancabungur, Kab. Bogor<br>
+            <strong>WA:</strong> 0888-2194-41585 (Huda Al Aziz) | 0889-6027-90094 (Desi Jayanti)<br>
+            <strong>Email:</strong> ppdb.smkgolden@gmail.com</p>
+            <div style="margin-top: 20px; opacity: 0.6;">
+                © 2026 SMK Golden Rancabungur. All Rights Reserved.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const login = document.getElementById('login-container');
+            const main = document.getElementById('main-form');
+            
+            login.style.opacity = '0';
+            setTimeout(() => {
+                login.style.display = 'none';
+                main.style.display = 'block';
+                // Ubah background menjadi lebih netral saat mengisi form
+                document.body.style.background = "#f4f7f9";
+                document.body.style.alignItems = "flex-start";
+            }, 300);
+        });
+
+        document.getElementById('ppdbForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Terima kasih! Data pendaftaran Anda telah berhasil dikirim ke database SMK Golden.');
+            location.reload(); 
+        });
+    </script>
+</body>
+</html>

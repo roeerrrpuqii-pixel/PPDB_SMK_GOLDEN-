@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin PPDB - SMK Golden Rancabungur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --light-blue: #004a94;
+            --gold-accent: #FFD700;
+            --dark-gold: #B8860B;
+            --white: #ffffff;
+            --soft-bg: #eef2f7;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--soft-bg);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ============= SIDEBAR ============= */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--primary-blue), var(--light-blue));
+            color: white;
+            padding: 25px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding: 0 20px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .sidebar-header img {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .sidebar-header h3 {
+            font-size: 1.2rem;
+            color: var(--gold-accent);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .sidebar-menu {
+            margin-top: 25px;
+        }
+
+        .menu-item {
+            padding: 16px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 4px solid transparent;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .menu-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--gold-accent);
+            color: white;
+        }
+
+        .menu-item.active {
+            background: rgba(255,255,255,0.15);
+            border-left-color: var(--gold-accent);
+            color: white;
+            font-weight: 600;
+        }
+
+        .menu-item span {
+            font-size: 1.4rem;
+        }
+
+        .menu-item div {
+            font-size: 0.95rem;
+        }
+
+        .sidebar-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* ============= MAIN CONTENT ============= */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 30px;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* ============= TOPBAR ============= */
+        .topbar {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .topbar-left h1 {
+            color: var(--primary-blue);
+            font-size: 1.9rem;
+            font-weight: 800;
+        }
+
+        .topbar-left p {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .notification-icon {
+            position: relative;
+            width: 45px;
+            height: 45px;
+            background: var(--soft-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .notification-icon:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-details {
+            text-align: right;
+        }
+
+        .user-details .name {
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .user-details .email {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold-accent), var(--dark-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(184, 134, 11, 0.3);
+        }
+
+        /* ============= STATS CARDS ============= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 6px solid var(--primary-blue);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .stat-card.success { border-left-color: var(--success); }
+        .stat-card.warning { border-left-color: var(--warning); }
+        .stat-card.danger { border-left-color: var(--danger); }
+        .stat-card.gold { border-left-color: var(--dark-gold); }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            color: #888;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--soft-bg);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-card.success .number { color: var(--success); }
+        .stat-card.warning .number { color: var(--warning); }
+        .stat-card.danger .number { color: var(--danger); }
+        .stat-card.gold .number { color: var(--dark-gold); }
+
+        .stat-footer {
+            color: #888;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-footer .trend {
+            font-weight: 700;
+        }
+
+        .stat-footer .trend.up { color: var(--success); }
+        .stat-footer .trend.down { color: var(--danger); }
+
+        /* ============= CONTENT CARDS ============= */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--soft-bg);
+        }
+
+        .card-header h2 {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-box {
+            padding: 12px 18px;
+            border: 2px solid #e1e8ef;
+            border-radius: 12px;
+            width: 280px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1);
+        }
+
+        .filter-dropdown {
+            padding: 12px 18px;
+            border: 2px solid #e1e8ef;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .filter-dropdown:hover {
+            border-color: var(--primary-blue);
+        }
+
+        /* ============= TABLE ============= */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--soft-bg), #dce5ee);
+        }
+
+        th {
+            padding: 18px 15px;
+            text-align: left;
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #d1dce6;
+        }
+
+        td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #e8eef3;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        tbody tr {
+            transition: all 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f9fbfd;
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* ============= BADGES ============= */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-success { 
+            background: #d1fae5; 
+            color: #065f46; 
+        }
+
+        .badge-warning { 
+            background: #fef3c7; 
+            color: #92400e; 
+        }
+
+        .badge-info { 
+            background: #dbeafe; 
+            color: #1e40af; 
+        }
+
+        .badge-danger { 
+            background: #fee2e2; 
+            color: #991b1b; 
+        }
+
+        /* ============= BUTTONS ============= */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--light-blue);
+            box-shadow: 0 5px 15px rgba(0, 51, 102, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-accent), var(--dark-gold));
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        /* ============= MODAL ============= */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 2px solid var(--soft-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .close {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 2px solid var(--soft-bg);
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        /* ============= FORM ELEMENTS ============= */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ef;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1);
+        }
+
+        /* ============= PAGINATION ============= */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            align-items: center;
+        }
+
+        .pagination button {
+            padding: 10px 16px;
+            border: 2px solid #e1e8ef;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-blue);
+            transition: all 0.3s;
+        }
+
+        .pagination button:hover {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .pagination button.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ============= SCROLLBAR ============= */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--light-blue);
+        }
+
+        /* ============= RESPONSIVE ============= */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 80px;
+            }
+
+            .sidebar-header h3,
+            .sidebar-header p,
+            .menu-item div {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .topbar-left h1 {
+                font-size: 1.4rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .card-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .card-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .card-actions .search-box,
+            .card-actions .filter-dropdown {
+                width: 100%;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            th, td {
+                padding: 12px 8px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stat-card {
+                padding: 20px;
+            }
+
+            .stat-card .number {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 0.75rem;
+            }
+
+            th, td {
+                padding: 10px 6px;
+            }
+        }
+
+        /* ============= UTILITIES ============= */
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+        .hidden { display: none; }
+        
+        .hamburger {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: var(--primary-blue);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hamburger Menu for Mobile -->
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="emas.jpeg" alt="Logo SMK Golden">
+            <h3>PPDB ADMIN</h3>
+            <p>SMK Golden Rancabungur</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-item active" onclick="showSection('dashboard')">
+                <span>📊</span>
+                <div>Dashboard</div>
+            </div>
+            <div class="menu-item" onclick="showSection('pendaftar')">
+                <span>👥</span>
+                <div>Data Pendaftar</div>
+            </div>
+            <div class="menu-item" onclick="showSection('jurusan')">
+                <span>📚</span>
+                <div>Per Jurusan</div>
+            </div>
+            <div class="menu-item" onclick="showSection('verifikasi')">
+                <span>✅</span>
+                <div>Verifikasi</div>
+            </div>
+            <div class="menu-item" onclick="showSection('laporan')">
+                <span>📄</span>
+                <div>Laporan</div>
+            </div>
+            <div class="menu-item" onclick="showSection('pengaturan')">
+                <span>⚙️</span>
+                <div>Pengaturan</div>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="menu-item" onclick="logout()">
+                <span>🚪</span>
+                <div>Keluar</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <div class="topbar">
+            <div class="topbar-left">
+                <h1>Dashboard PPDB 2026/2027</h1>
+                <p>Selamat datang kembali, Administrator! 👋</p>
+            </div>
+            <div class="topbar-right">
+                <div class="notification-icon" onclick="showNotifications()">
+                    <span>🔔</span>
+                    <div class="notification-badge">5</div>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <div class="name">Admin PPDB</div>
+                        <div class="email">admin@smkgolden.sch.id</div>
+                    </div>
+                    <div class="user-avatar">AP</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div>
+                        <h3>Total Pendaftar</h3>
+                    </div>
+                    <div class="stat-icon">👥</div>
+                </div>
+                <div class="number">247</div>
+                <div class="stat-footer">
+                    <span class="trend up">↑ 12%</span>
+                    <span>dari bulan lalu</span>
+                </div>
+            </div>
+
+            <div class="stat-card success">
+                <div class="stat-card-header">
+                    <div>
+                        <h3>Diterima</h3>
+                    </div>
+                    <div class="stat-icon">✅</div>
+                </div>
+                <div class="number">189</div>
+                <div class="stat-footer">
+                    <span class="trend up">↑ 76%</span>
+                    <span>dari total</span>
+                </div>
+            </div>
+
+            <div class="stat-card warning">
+                <div class="stat-card-header">
+                    <div>
+                        <h3>Pending</h3>
+                    </div>
+                    <div class="stat-icon">⏳</div>
+                </div>
+                <div class="number">43</div>
+                <div class="stat-footer">
+                    <span>Menunggu verifikasi</span>
+                </div>
+            </div>
+
+            <div class="stat-card gold">
+                <div class="stat-card-header">
+                    <div>
+                        <h3>Tahap Akhir</h3>
+                    </div>
+                    <div class="stat-icon">💰</div>
+                </div>
+                <div class="number">15</div>
+                <div class="stat-footer">
+                    <span>Proses pembayaran</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Table Card -->
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2>📋 Data Pendaftar Terbaru</h2>
+                    <div class="card-actions">
+                        <input 
+                            type="text" 
+                            class="search-box" 
+                            placeholder="🔍 Cari NISN atau Nama..." 
+                            id="searchInput" 
+                            onkeyup="searchTable()"
+                        >
+                        <select class="filter-dropdown" onchange="filterTable(this.value)">
+                            <option value="">Semua Status</option>
+                            <option value="Diterima">Diterima</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Tahap Akhir">Tahap Akhir</option>
+                            <option value="Ditolak">Ditolak</option>
+                        </select>
+                        <button class="btn btn-gold" onclick="showAddModal()">
+                            ➕ Tambah Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="pendaftarTable">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>NISN</th>
+                                <th>Nama Lengkap</th>
+                                <th>Asal Sekolah</th>
+                                <th>Jurusan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data akan dimuat di sini via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button onclick="prevPage()" id="prevBtn">← Prev</button>
+                    <button class="active">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button onclick="nextPage()" id="nextBtn">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📄 Detail Pendaftar</h2>
+                <span class="close" onclick="closeModal('detailModal')">&times;</span>
+            </div>
+            <div class="modal-body" id="modalDetailContent">
+                <!-- Content will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('detailModal')">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Add/Edit -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Tambah Data Pendaftar</h2>
+                <span class="close" onclick="closeModal('addModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addForm">
+                    <div class="form-group">
+                        <label>NISN *</label>
+                        <input type="text" class="form-control" placeholder="Masukkan NISN" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Lengkap *</label>
+                        <input type="text" class="form-control" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Asal Sekolah *</label>
+                        <input type="text" class="form-control" placeholder="Masukkan asal sekolah" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Jurusan *</label>
+                        <select class="form-control" required>
+                            <option value="">-- Pilih Jurusan --</option>
+                            <option value="HTL">Hotel (HTL)</option>
+                            <option value="PM">Pemasaran (PM)</option>
+                            <option value="MPLB">Manajemen Perkantoran & Layanan Bisnis (MPLB)</option>
+                            <option value="TJKT">Teknik Jaringan Komputer & Telekomunikasi (TJKT)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status *</label>
+                        <select class="form-control" required>
+                            <option value="">-- Pilih Status --</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Diterima">Diterima</option>
+                            <option value="Tahap Akhir">Tahap Akhir</option>
+                            <option value="Ditolak">Ditolak</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal('addModal')">Batal</button>
+                <button class="btn btn-success" onclick="saveData()">💾 Simpan Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data dummy pendaftar
+        let pendaftarData = [
+            { id: 1, nisn: '0098765432', nama: 'Ahmad Fauzi Rahman', asal: 'SMP Negeri 1 Rancabungur', jurusan: 'TJKT', status: 'Diterima', tanggal: '15 Jan 2026' },
+            { id: 2, nisn: '0098765433', nama: 'Siti Nurhaliza Putri', asal: 'SMP Negeri 2 Rancabungur', jurusan: 'HTL', status: 'Pending', tanggal: '16 Jan 2026' },
+            { id: 3, nisn: '0098765434', nama: 'Budi Santoso Wijaya', asal: 'MTs Al-Ikhlas Bogor', jurusan: 'PM', status: 'Diterima', tanggal: '16 Jan 2026' },
+            { id: 4, nisn: '0098765435', nama: 'Rina Wijaya Kusuma', asal: 'SMP Negeri 3 Bogor', jurusan: 'MPLB', status: 'Diterima', tanggal: '17 Jan 2026' },
+            { id: 5, nisn: '0098765436', nama: 'Dedi Kurniawan Putra', asal: 'SMP Swasta Harapan Bangsa', jurusan: 'TJKT', status: 'Pending', tanggal: '17 Jan 2026' },
+            { id: 6, nisn: '0098765437', nama: 'Lina Marlina Sari', asal: 'SMP Negeri 1 Cibinong', jurusan: 'HTL', status: 'Diterima', tanggal: '18 Jan 2026' },
+            { id: 7, nisn: '0098765438', nama: 'Eko Prasetyo Hadi', asal: 'MTs Nurul Huda Jakarta', jurusan: 'PM', status: 'Tahap Akhir', tanggal: '18 Jan 2026' },
+            { id: 8, nisn: '0098765439', nama: 'Maya Sari Indah', asal: 'SMP Negeri 5 Bogor', jurusan: 'MPLB', status: 'Diterima', tanggal: '19 Jan 2026' },
+            { id: 9, nisn: '0098765440', nama: 'Rizki Firmansyah', asal: 'SMP Negeri 2 Cibinong', jurusan: 'TJKT', status: 'Pending', tanggal: '19 Jan 2026' },
+            { id: 10, nisn: '0098765441', nama: 'Dewi Anggraini', asal: 'SMP Swasta Cendekia', jurusan: 'HTL', status: 'Tahap Akhir', tanggal: '20 Jan 2026' }
+        ];
+
+        let filteredData = [...pendaftarData];
+        let currentPage = 1;
+        let itemsPerPage = 8;
+
+        // Load table data
+        function loadTable(data = filteredData) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedData = data.slice(start, end);
+
+            if (paginatedData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 40px;">
+                            <div style="font-size: 3rem; opacity: 0.3;">📭</div>
+                            <div style="color: #888; margin-top: 10px;">Tidak ada data ditemukan</div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            paginatedData.forEach((siswa, index) => {
+                const statusClass = 
+                    siswa.status === 'Diterima' ? 'badge-success' : 
+                    siswa.status === 'Pending' ? 'badge-warning' : 
+                    siswa.status === 'Tahap Akhir' ? 'badge-info' :
+                    'badge-danger';
+                
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${start + index + 1}</strong></td>
+                        <td><strong style="color: var(--primary-blue);">${siswa.nisn}</strong></td>
+                        <td>${siswa.nama}</td>
+                        <td>${siswa.asal}</td>
+                        <td><span class="badge badge-info">${siswa.jurusan}</span></td>
+                        <td><span class="badge ${statusClass}">${siswa.status}</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-icon btn-primary" onclick="viewDetail(${siswa.id})" title="Lihat Detail">
+                                    👁️
+                                </button>
+                                <button class="btn btn-icon btn-success" onclick="approve(${siswa.id})" title="Terima">
+                                    ✓
+                                </button>
+                                <button class="btn btn-icon btn-danger" onclick="reject(${siswa.id})" title="Tolak">
+                                    ✕
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Search function
+        function searchTable() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            filteredData = pendaftarData.filter(siswa => 
+                siswa.nisn.toLowerCase().includes(input) ||
+                siswa.nama.toLowerCase().includes(input) ||
+                siswa.asal.toLowerCase().includes(input)
+            );
+            currentPage = 1;
+            loadTable(filteredData);
+        }
+
+        // Filter function
+        function filterTable(status) {
+            if (status === '') {
+                filteredData = [...pendaftarData];
+            } else {
+                filteredData = pendaftarData.filter(siswa => siswa.status === status);
+            }
+            currentPage = 1;
+            loadTable(filteredData);
+        }
+
+        // View detail
+        function viewDetail(id) {
+            const siswa = pendaftarData.find(s => s.id === id);
+            if (!siswa) return;
+
+            const content = `
+                <div style="line-height: 2;">
+                    <div style="background: var(--soft-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <strong>NISN:</strong> ${siswa.nisn}
+                    </div>
+                    <div style="background: var(--soft-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <strong>Nama Lengkap:</strong> ${siswa.nama}
+                    </div>
+                    <div style="background: var(--soft-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <strong>Asal Sekolah:</strong> ${siswa.asal}
+                    </div>
+                    <div style="background: var(--soft-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <strong>Jurusan Pilihan:</strong> <span class="badge badge-info">${siswa.jurusan}</span>
+                    </div>
+                    <div style="background: var(--soft-bg); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <strong>Status:</strong> <span class="badge ${siswa.status === 'Diterima' ? 'badge-success' : siswa.status === 'Pending' ? 'badge-warning' : 'badge-info'}">${siswa.status}</span>
+                    </div>
+                    <div style="background: var(--soft-bg); padding: 15px; border-radius: 10px;">
+                        <strong>Tanggal Daftar:</strong> ${siswa.tanggal}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modalDetailContent').innerHTML = content;
+            document.getElementById('detailModal').style.display = 'block';
+        }
+
+        // Approve
+        function approve(id) {
+            const siswa = pendaftarData.find(s => s.id === id);
+            if (!siswa) return;
+
+            if (confirm(`Terima pendaftar "${siswa.nama}" dengan NISN ${siswa.nisn}?`)) {
+                siswa.status = 'Diterima';
+                loadTable();
+                showNotification('✅ Pendaftar berhasil diterima!', 'success');
+            }
+        }
+
+        // Reject
+        function reject(id) {
+            const siswa = pendaftarData.find(s => s.id === id);
+            if (!siswa) return;
+
+            if (confirm(`Tolak pendaftar "${siswa.nama}" dengan NISN ${siswa.nisn}?`)) {
+                siswa.status = 'Ditolak';
+                loadTable();
+                showNotification('❌ Pendaftar ditolak', 'danger');
+            }
+        }
+
+        // Modal functions
+        function showAddModal() {
+            document.getElementById('addModal').style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function saveData() {
+            alert('💾 Data berhasil disimpan!');
+            closeModal('addModal');
+            document.getElementById('addForm').reset();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Navigation functions
+        function showSection(section) {
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => item.classList.remove('active'));
+            event.target.closest('.menu-item').classList.add('active');
+            
+            showNotification(`📍 Navigasi ke: ${section.toUpperCase()}`, 'info');
+        }
+
+        function showNotifications() {
+            alert('🔔 Anda memiliki 5 notifikasi baru:\n\n' +
+                  '• 3 pendaftar baru hari ini\n' +
+                  '• 2 dokumen menunggu verifikasi');
+        }
+
+        function logout() {
+            if (confirm('🚪 Yakin ingin keluar dari dashboard?')) {
+                showNotification('👋 Logout berhasil!', 'success');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            }
+        }
+
+        // Toggle sidebar for mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Pagination
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                loadTable();
+            }
+        }
+
+        function nextPage() {
+            const maxPage = Math.ceil(filteredData.length / itemsPerPage);
+            if (currentPage < maxPage) {
+                currentPage++;
+                loadTable();
+            }
+        }
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const colors = {
+                success: '#10b981',
+                danger: '#ef4444',
+                warning: '#f59e0b',
+                info: '#3b82f6'
+            };
+
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${colors[type]};
+                color: white;
+                padding: 18px 25px;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 9999;
+                font-weight: 600;
+                animation: slideInRight 0.4s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.4s ease';
+                setTimeout(() => notification.remove(), 400);
+            }, 3000);
+        }
+
+        // Add CSS for notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(400px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(400px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTable();
+            showNotification('👋 Selamat datang di Dashboard PPDB!', 'success');
+        });
+    </script>
+</body>
+</html>
